@@ -1,0 +1,247 @@
+<!DOCTYPE html><html lang="en"><head>
+
+
+<meta charset="utf-8">
+<title>Project Athena — TITAN</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="colors_and_type.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--color-surface);
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* ──────────────────────────────────────────────────────────
+     The hero is a full-viewport, two-row editorial composition.
+     Row 1 (title row)  : grows to fill space
+     Row 2 (footer row) : auto height for copy + image
+     ────────────────────────────────────────────────────────── */
+  .hero {
+    height: 100vh;
+    min-height: 560px;
+    padding: clamp(1.75rem, 3vw, 2.75rem) clamp(1.5rem, 3vw, 3rem);
+    display: grid;
+    grid-template-rows: 1fr auto;
+    row-gap: clamp(1rem, 2vw, 2rem);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ── top bar : index left, nav right ─────────────────────── */
+  .hero__top {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: 2rem;
+  }
+  .hero__index {
+    font-family: var(--label-family);
+    font-size: var(--label-size);
+    font-weight: var(--label-weight);
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    color: var(--color-text-secondary);
+  }
+  .hero__index .dot {
+    display: inline-block;
+    width: 5px; height: 5px;
+    background: var(--color-primary);
+    border-radius: 9999px;
+    transform: translateY(-3px);
+    margin: 0 0.6em;
+  }
+  .hero__nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.6rem;
+    text-align: right;
+  }
+  .hero__nav a {
+    font-family: var(--label-family);
+    font-size: var(--label-size);
+    font-weight: 300;
+    letter-spacing: 0.06em;
+    color: var(--color-text-primary);
+    text-decoration: none;
+    line-height: 1.4;
+    transition: color 240ms ease;
+  }
+  .hero__nav a:hover { color: var(--color-text-secondary); }
+
+  /* ── giant title block ───────────────────────────────────── */
+  .hero__title {
+    align-self: start;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-display);
+    font-weight: 300;
+    color: var(--color-accent);
+    font-size: clamp(3.25rem, 9.5vw, 9rem);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  .hero__title .line {
+    display: block;
+  }
+  .hero__title .line--athena {
+    font-style: italic;
+    letter-spacing: -0.04em;
+    /* tiny optical pull-up to seat italic against roman */
+    margin-top: -0.04em;
+  }
+
+  /* ── footer row : copy bottom-left, image bottom-right ───── */
+  .hero__footer {
+    display: grid;
+    grid-template-columns: minmax(240px, 1fr) minmax(260px, 24rem);
+    align-items: end;
+    gap: clamp(1.5rem, 3vw, 3rem);
+  }
+
+  .hero__lede {
+    max-width: 34ch;
+  }
+  .hero__lede p {
+    font-family: var(--body-md-family);
+    font-size: clamp(0.95rem, 1.05vw, 1.0625rem);
+    line-height: 1.75;
+    letter-spacing: 0.005em;
+    font-weight: 300;
+    margin: 0;
+    color: var(--color-text-primary);
+  }
+  .hero__lede .meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    font-family: var(--label-family);
+    font-size: var(--caption-size);
+    letter-spacing: 0.14em;
+    color: var(--color-text-secondary);
+  }
+  .hero__lede .meta::before {
+    content: "";
+    display: block;
+    width: 36px;
+    height: 1px;
+    background: var(--color-neutral);
+  }
+
+  /* spacer middle column intentionally empty — negative space is the design */
+
+  .hero__media {
+    align-self: end;
+    justify-self: end;
+    width: 100%;
+    max-width: 24rem;
+  }
+  .hero__image-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    background: var(--color-surface-alt);
+  }
+  .hero__image-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transform: scale(1.02);
+    transition: transform 900ms cubic-bezier(.2,.6,.2,1);
+  }
+  .hero__image-wrap:hover img { transform: scale(1.06); }
+
+  .hero__caption {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-top: 0.85rem;
+    font-family: var(--caption-family);
+    font-size: var(--caption-size);
+    line-height: 1.4;
+    letter-spacing: 0.06em;
+    color: var(--color-text-secondary);
+  }
+  .hero__caption .place { font-style: italic; }
+
+  /* ── entrance animation ──────────────────────────────────── */
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes imgIn {
+    from { opacity: 0; transform: translateY(24px) scale(1.04); }
+    to   { opacity: 1; transform: translateY(0) scale(1.02); }
+  }
+  .hero__index   { animation: fade 800ms 100ms both ease-out; }
+  .hero__nav a   { animation: fade 800ms 160ms both ease-out; }
+  .hero__nav a:nth-child(2) { animation-delay: 220ms; }
+  .hero__nav a:nth-child(3) { animation-delay: 280ms; }
+  .hero__nav a:nth-child(4) { animation-delay: 340ms; }
+  .hero__title .line--project { animation: rise 1100ms 200ms both cubic-bezier(.2,.7,.2,1); }
+  .hero__title .line--athena  { animation: rise 1100ms 360ms both cubic-bezier(.2,.7,.2,1); }
+  .hero__title .line--dream   { animation: rise 1100ms 520ms both cubic-bezier(.2,.7,.2,1); }
+  .hero__lede    { animation: rise 1000ms 600ms both cubic-bezier(.2,.7,.2,1); }
+  .hero__image-wrap img { animation: imgIn 1400ms 500ms both cubic-bezier(.2,.6,.2,1); }
+  .hero__caption { animation: fade 1000ms 1000ms both ease-out; }
+
+  /* ── responsive  ─────────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .hero { padding: 1.5rem; row-gap: 2.5rem; }
+    .hero__footer {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    .hero__media { max-width: 100%; justify-self: stretch; }
+    .hero__nav { gap: 0.4rem; }
+  }
+</style>
+<style></style><link id="gfont-Josefin-Sans" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500;600;700&amp;display=swap"></head>
+<body data-new-gr-c-s-check-loaded="14.1292.0" data-gr-ext-installed="" style="" data-new-gr-c-s-loaded="14.1292.0">
+
+  <section class="hero" data-screen-label="01 Hero">
+
+    <!-- ── giant title ───────────────────────────────────── -->
+    <h1 class="hero__title">
+      <span class="line line--project" style="font-family: &quot;Josefin Sans&quot;; font-weight: 500;" spellcheck="false">HOUSE</span>
+      <span class="line line--athena" spellcheck="false" style="font-family: &quot;Josefin Sans&quot;; font-weight: 100;"><span style="font-style: normal;">YOUR</span></span>
+      <span class="line line--dream" spellcheck="false" style="font-family: &quot;Josefin Sans&quot;; font-weight: 500; font-style: normal;">DREAM</span>
+    </h1>
+
+    <!-- ── bottom : copy + image ─────────────────────────── -->
+    <div class="hero__footer">
+      <div class="hero__lede">
+        <p>
+          A residence built on conviction. Five storeys grounded in
+          quarried stone, finished in cedar and clay. Designed for a
+          family that intends to stay.
+        </p>
+      </div>
+
+      <figure class="hero__media">
+        <div class="hero__image-wrap">
+          <img src="assets/render-1.jpg" alt="Project Athena, exterior render at dusk">
+        </div>
+      </figure>
+    </div>
+
+  </section>
+
+
+
+</body><grammarly-desktop-integration data-grammarly-shadow-root="true"></grammarly-desktop-integration></html>

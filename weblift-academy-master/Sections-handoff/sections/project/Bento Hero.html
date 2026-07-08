@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Crafting Homes — TITAN</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="colors_and_type.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500;600;700&display=swap" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--color-surface-alt);          /* soft sage */
+    color: var(--color-text-primary);
+    font-family: "Josefin Sans", sans-serif;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* ──────────────────────────────────────────────────────────
+     BENTO GRID HERO
+     One viewport. Two columns. Everything tucked tight with
+     matching rounded corners.
+     ────────────────────────────────────────────────────────── */
+  .hero {
+    height: 100vh;
+    min-height: 620px;
+    padding: 14px;
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 14px;
+    overflow: hidden;
+  }
+
+  /* shared card style ─────────────────────────────────────── */
+  .card {
+    border-radius: 24px;
+    overflow: hidden;
+    position: relative;
+  }
+  .card--image {
+    background: #cdd1c7;
+  }
+  .card--image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transform: scale(1.02);
+    transition: transform 1.2s cubic-bezier(.2,.6,.2,1);
+  }
+  .card--image:hover img { transform: scale(1.06); }
+
+  /* ── LEFT COLUMN ─────────────────────────────────────────── */
+  .left {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 14px;
+    min-height: 0;
+  }
+
+  /* title row */
+  .title-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 8px 12px 0;
+  }
+  .mark {
+    flex: none;
+    width: clamp(36px, 4vw, 56px);
+    height: auto;
+    color: var(--color-accent);
+    margin-top: 0.45em;
+  }
+  .title {
+    margin: 0;
+    font-family: "Josefin Sans", sans-serif;
+    font-weight: 400;
+    color: var(--color-accent);
+    font-size: clamp(2.4rem, 5.3vw, 5.25rem);
+    line-height: 0.98;
+    letter-spacing: -0.005em;
+    text-transform: uppercase;
+  }
+
+  /* main (large) image */
+  .main-image {
+    min-height: 0;
+  }
+
+  /* bottom row inside left column */
+  .bottom-row {
+    display: grid;
+    grid-template-columns: 0.9fr 2.1fr;
+    gap: 14px;
+  }
+  .small-image {
+    aspect-ratio: 4 / 3;
+  }
+  .info-card {
+    background: var(--color-surface);             /* warm parchment */
+    border-radius: 24px;
+    padding: 22px 26px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 20px;
+  }
+  .info-card p {
+    margin: 0;
+    font-family: "Josefin Sans", sans-serif;
+    font-weight: 300;
+    font-size: clamp(0.85rem, 0.95vw, 0.9375rem);
+    line-height: 1.55;
+    color: var(--color-text-primary);
+    max-width: 46ch;
+  }
+  .pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px 10px 20px;
+    border: 1px solid var(--color-accent);
+    background: transparent;
+    color: var(--color-accent);
+    border-radius: 9999px;
+    font-family: "Josefin Sans", sans-serif;
+    font-weight: 400;
+    font-size: 0.875rem;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: background 280ms ease, color 280ms ease;
+    white-space: nowrap;
+  }
+  .pill-btn:hover {
+    background: var(--color-accent);
+    color: var(--color-surface);
+  }
+  .pill-btn .arrow {
+    width: 26px; height: 26px;
+    border-radius: 9999px;
+    background: var(--color-accent);
+    color: var(--color-surface);
+    display: grid;
+    place-items: center;
+    transition: background 280ms ease, color 280ms ease;
+  }
+  .pill-btn:hover .arrow {
+    background: var(--color-surface);
+    color: var(--color-accent);
+  }
+  .pill-btn .arrow svg { width: 14px; height: 14px; display: block; }
+
+  /* ── RIGHT COLUMN ────────────────────────────────────────── */
+  .right {
+    position: relative;
+    min-height: 0;
+  }
+  .right img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transform: scale(1.02);
+    transition: transform 1.4s cubic-bezier(.2,.6,.2,1);
+  }
+  .right:hover img { transform: scale(1.05); }
+
+  /* glass-ish card pinned to bottom of right column */
+  .last-post {
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    bottom: 18px;
+    padding: 22px 24px 24px;
+    background: rgba(225, 215, 195, 0.82);          /* parchment, soft */
+    backdrop-filter: blur(14px) saturate(120%);
+    -webkit-backdrop-filter: blur(14px) saturate(120%);
+    border-radius: 20px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "tag      btn"
+      "copy     copy";
+    gap: 14px 16px;
+  }
+  .tag {
+    grid-area: tag;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    align-self: start;
+    padding: 7px 14px;
+    background: var(--color-surface);
+    border-radius: 9999px;
+    font-family: "Josefin Sans", sans-serif;
+    font-weight: 500;
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    color: var(--color-accent);
+    text-transform: uppercase;
+    width: max-content;
+  }
+  .tag::before {
+    content: "";
+    display: block;
+    width: 6px; height: 6px;
+    border-radius: 9999px;
+    background: var(--color-primary);
+  }
+  .last-post .arrow-btn {
+    grid-area: btn;
+    width: 38px; height: 38px;
+    background: var(--color-accent);
+    color: var(--color-surface);
+    border-radius: 9999px;
+    display: grid;
+    place-items: center;
+    border: none;
+    cursor: pointer;
+    transition: transform 240ms ease;
+  }
+  .last-post .arrow-btn:hover { transform: rotate(-8deg) scale(1.04); }
+  .last-post .arrow-btn svg { width: 16px; height: 16px; }
+  .last-post p {
+    grid-area: copy;
+    margin: 0;
+    font-family: "Josefin Sans", sans-serif;
+    font-weight: 300;
+    font-size: clamp(0.85rem, 0.95vw, 0.9375rem);
+    line-height: 1.5;
+    color: var(--color-text-primary);
+  }
+
+  /* ── entrance animation ──────────────────────────────────── */
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes settle {
+    from { opacity: 0; transform: translateY(20px) scale(0.985); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .title-row  { animation: rise 900ms 60ms both cubic-bezier(.2,.7,.2,1); }
+  .main-image { animation: settle 1000ms 220ms both cubic-bezier(.2,.7,.2,1); }
+  .small-image { animation: settle 1000ms 380ms both cubic-bezier(.2,.7,.2,1); }
+  .info-card  { animation: settle 1000ms 460ms both cubic-bezier(.2,.7,.2,1); }
+  .right      { animation: settle 1100ms 300ms both cubic-bezier(.2,.7,.2,1); }
+  .last-post  { animation: rise 900ms 700ms both cubic-bezier(.2,.7,.2,1); }
+
+  /* ── responsive ──────────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .hero {
+      height: auto;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .main-image { aspect-ratio: 16 / 10; }
+    .right { aspect-ratio: 3 / 4; }
+  }
+</style>
+</head>
+<body>
+
+  <section class="hero" data-screen-label="01 Bento Hero">
+
+    <!-- ─── LEFT COLUMN ─────────────────────────────────── -->
+    <div class="left">
+
+      <!-- title -->
+      <div class="title-row">
+        <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="3"  y="14" width="4" height="20" rx="1.5" fill="currentColor" />
+          <rect x="12" y="8"  width="4" height="32" rx="1.5" fill="currentColor" />
+          <rect x="21" y="18" width="4" height="14" rx="1.5" fill="currentColor" />
+          <rect x="30" y="6"  width="4" height="36" rx="1.5" fill="currentColor" />
+          <rect x="39" y="16" width="4" height="20" rx="1.5" fill="currentColor" />
+        </svg>
+        <h1 class="title">
+          Crafting homes<br />
+          for modern<br />
+          living
+        </h1>
+      </div>
+
+      <!-- main image (kitchen substitute) -->
+      <div class="card card--image main-image">
+        <img src="assets/hero-render.jpg" alt="Interior render of a modern residence" />
+      </div>
+
+      <!-- bottom row: small image + info card -->
+      <div class="bottom-row">
+        <div class="card card--image small-image">
+          <img src="assets/render-6.jpg" alt="Residence exterior detail" />
+        </div>
+        <div class="info-card">
+          <p>
+            Explore residences designed to anchor a life. Each project is
+            grounded in craft, considered material, and the conviction
+            that a home should outlast its owner.
+          </p>
+          <button class="pill-btn" type="button">
+            View catalog
+            <span class="arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M7 17 L17 7 M9 7 H17 V15"
+                      stroke="currentColor" stroke-width="1.75"
+                      stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── RIGHT COLUMN ────────────────────────────────── -->
+    <div class="card card--image right">
+      <img src="assets/render-4.jpg" alt="Athena residence, exterior render" />
+
+      <div class="last-post">
+        <span class="tag">Last post</span>
+        <button class="arrow-btn" type="button" aria-label="Read latest post">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M7 17 L17 7 M9 7 H17 V15"
+                  stroke="currentColor" stroke-width="1.75"
+                  stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <p>
+          TITAN builds with intention, choosing material and form that
+          hold their value across decades. A quiet, durable craft.
+        </p>
+      </div>
+    </div>
+
+  </section>
+
+</body>
+</html>
