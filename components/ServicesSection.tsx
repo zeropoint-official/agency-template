@@ -6,14 +6,13 @@ import ServicesExpandable, {
  * ServicesSection — § Our Services: expandable rows (click → 480px hero panel
  * with headline + gradient stat) + floating hover preview with the "Open"
  * cursor bubble on closed rows. Copy/stats from VIVIA_Website_Copy_FINAL.pdf.
- * Images are placeholders — swap for real VIVIA work shots.
  */
 
 const POOL = [
-  "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=800&q=80&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=800&q=80&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&q=80&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800&q=80&auto=format&fit=crop",
+  "/assets/service-website-design.png",
+  "/assets/service-social-media.png",
+  "/assets/service-branding.png",
+  "/assets/service-ai-automation.png",
 ];
 
 const SERVICES: ExpandService[] = [
@@ -25,6 +24,15 @@ const SERVICES: ExpandService[] = [
     headlineBottom: "The obvious choice",
     shortBody:
       "Cinematic, conversion-focused websites that make your business the obvious choice — before a competitor even gets a callback.",
+    body:
+      "Most local businesses are invisible online. We build cinematic, conversion-focused websites that make your business the obvious choice — before a competitor even gets a callback.",
+    points: [
+      "A cinematic custom design that makes competitors nervous",
+      "Conversion architecture that turns browsers into booked calls",
+      "Dedicated support that actually picks up the phone",
+      "Custom graphics, icons, and visual assets — nothing stock, nothing generic",
+    ],
+    ctaLabel: "See what we build",
     stat: "$1,797",
     statLabel: "Projects starting at",
     hero: POOL[0],
@@ -39,6 +47,15 @@ const SERVICES: ExpandService[] = [
     headlineBottom: "Stop the scroll",
     shortBody:
       "We don’t guess at content — we know exactly what stops the scroll, builds trust, and turns followers into paying customers.",
+    body:
+      "We don’t guess at content — we’ve generated 750M+ views and we know exactly what stops the scroll, builds trust, and turns followers into paying customers. Now we’re bringing that same system to your local business.",
+    points: [
+      "Professional editing that hooks viewers in the first 3 seconds",
+      "Full FB & IG brand buildout — profile, highlights, bio, and CTA links",
+      "Cinematic content plus branded graphic templates for every post",
+      "1-on-1 social media coaching so you understand what drives results",
+    ],
+    ctaLabel: "Let’s grow your audience",
     stat: "750M+",
     statLabel: "Views generated",
     hero: POOL[1],
@@ -53,6 +70,15 @@ const SERVICES: ExpandService[] = [
     headlineBottom: "Worlds, not logos",
     shortBody:
       "Complete Brand Worlds — colors, fonts, messaging, and every touchpoint designed for total consistency and unforgettable experiences.",
+    body:
+      "Your brand isn’t just a logo — it’s a world. Every color, font, message, and visual tells your customer exactly who you are before you say a word. We build complete Brand Worlds that create unforgettable experiences and drive referrals.",
+    points: [
+      "A custom logo that represents who you are and commands respect",
+      "Colors, fonts, messaging, and guidelines built for total consistency",
+      "Vehicle wraps, uniforms, business cards, and print — every touchpoint",
+      "A 1-on-1 branding consultation that builds your vision from the ground up",
+    ],
+    ctaLabel: "Build my brand world",
     stat: "$1,497",
     statLabel: "Brand worlds starting at",
     hero: POOL[2],
@@ -67,6 +93,15 @@ const SERVICES: ExpandService[] = [
     headlineBottom: "Works while you sleep",
     shortBody:
       "Lead follow-up, appointment booking, and CRM pipelines that run 24/7 — so you never miss another opportunity.",
+    body:
+      "Most businesses are still doing manually what AI can do in seconds. We build the systems that follow up with leads at 2am, book appointments while you sleep, and handle the repetitive work that’s costing you hours every week.",
+    points: [
+      "AI-powered lead response that texts and emails within 60 seconds",
+      "Automated appointment booking that fills your calendar hands-free",
+      "A fully built CRM pipeline customized to your business from day one",
+      "A 1-on-1 automation audit — see where you’re leaking time and money",
+    ],
+    ctaLabel: "Build my automation system",
     stat: "60 sec",
     statLabel: "Lead response time",
     hero: POOL[3],
@@ -92,8 +127,8 @@ export default function ServicesSection() {
             </h2>
           </div>
           <p className="max-w-[38ch] font-light leading-[1.7] text-white/55 text-[clamp(0.95rem,1.05vw,1.08rem)]">
-            Four systems, one brand world. Hover a service to preview it — tap
-            it to see it open.
+            Four systems, one brand world. Hover a service to preview it —
+            click it to open the full breakdown.
           </p>
         </div>
       </div>

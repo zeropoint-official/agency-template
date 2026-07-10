@@ -65,9 +65,19 @@ body {
   color: transparent;
 }
 
-/* The accent word: clipped gradient + optional slow shimmer. */
+/* The accent word: clipped gradient + optional slow shimmer.
+   The tile is palindromic (purple → cyan → purple) so the shimmer wraps
+   without a hard seam; at rest the visible half of the 200% tile is the
+   plain purple → cyan brand gradient. */
 .text-accent {
-  background: var(--accent-grad);
+  background: linear-gradient(
+    100deg,
+    #8b5cf6 0%,
+    #5f6bff 21%,
+    #22d3ee 50%,
+    #5f6bff 79%,
+    #8b5cf6 100%
+  );
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -92,28 +102,28 @@ body {
   -webkit-text-stroke: 1px rgba(8, 5, 15, 0.14);
 }
 
-/* ── CTA — slightly rounded rectangle, purple→cyan fill (per brand spec) ── */
+/* ── CTA — flat paper rectangle, sharp corners, uppercase (matches the
+      wipe-stack and footer CTAs; the class name is historical) ── */
 .grad-cta {
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
-  border-radius: 0.5rem; /* deliberately not a full pill */
-  background: var(--accent-grad);
-  background-size: 150% auto;
-  color: #fff;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  padding: 0.95rem 1.7rem;
+  background: var(--foreground);
+  color: var(--background);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 0.9rem 1.6rem;
   transition:
-    background-position 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.35s ease;
-  box-shadow: 0 8px 32px rgba(95, 107, 255, 0.35);
+    background-color 0.35s ease,
+    color 0.35s ease;
 }
 .grad-cta:hover {
-  background-position: 90% center;
-  transform: translateY(-2px);
-  box-shadow: 0 14px 44px rgba(95, 107, 255, 0.45);
+  background: #fff;
+}
+.grad-cta:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
 }
 
 /* Ghost variant for secondary CTAs on dark surfaces. */
@@ -121,7 +131,6 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
-  border-radius: 0.5rem;
   border: 1px solid rgba(255, 255, 255, 0.18);
   color: rgba(255, 255, 255, 0.85);
   font-weight: 500;

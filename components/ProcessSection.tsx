@@ -65,7 +65,7 @@ export default function ProcessSection() {
       {/* CTA — lands right at the unpin */}
       <div className="flex justify-center px-6 pb-24 pt-16 md:pb-36">
         <a href="#contact" className="grad-cta text-sm">
-          Book your free strategy call
+          Book your free strategy call <span aria-hidden>&#9670;</span>
         </a>
       </div>
     </section>

@@ -29,7 +29,7 @@ export type ProcessStep = {
 export type HorizontalProcessProps = {
   /** Section title (renders uppercase) — pinned top-left while the steps scroll past. */
   heading: string;
-  /** 2+ steps; 4-6 reads best. Zig-zag: even indexes park bottom, odd park top. */
+  /** 2+ steps; 4-6 reads best. Zig-zag: even indexes park top, odd park bottom. */
   steps: ProcessStep[];
 };
 
@@ -60,11 +60,15 @@ export function HorizontalProcess({ heading, steps }: HorizontalProcessProps) {
       const viewport = stepsEl.parentElement as HTMLElement;
 
       const getTravel = () => Math.max(0, stepsEl.scrollWidth - viewport.offsetWidth);
-      /* Track height = content travel + one viewport, so vertical scroll distance ==
-         horizontal travel, a ~1:1 scrub. Re-measured on every ScrollTrigger refresh
-         (resize/zoom). */
+      /* A dead zone after pinning: the stage holds on step 01 for ~half a screen
+         of scroll before horizontal travel begins, so the first step gets a
+         settled beat instead of sliding away the instant the strip pins. */
+      const getHold = () => window.innerHeight * 0.5;
+      /* Track height = hold + content travel + one viewport, so vertical scroll
+         distance == horizontal travel during the moving part, a ~1:1 scrub.
+         Re-measured on every ScrollTrigger refresh (resize/zoom). */
       const measure = () => {
-        track.style.height = getTravel() + window.innerHeight + "px";
+        track.style.height = getHold() + getTravel() + window.innerHeight + "px";
       };
       ScrollTrigger.addEventListener("refreshInit", measure);
       measure();
@@ -75,7 +79,9 @@ export function HorizontalProcess({ heading, steps }: HorizontalProcessProps) {
           ease: "none",
           scrollTrigger: {
             trigger: track,
-            start: "top top",
+            /* Travel starts only after the hold; the CSS-sticky stage is already
+               pinned, so the extra distance reads as a pause on step 01. */
+            start: () => "top+=" + getHold() + " top",
             end: "bottom bottom",
             scrub: true,
             invalidateOnRefresh: true,
@@ -112,7 +118,9 @@ export function HorizontalProcess({ heading, steps }: HorizontalProcessProps) {
           <div className="hp-viewport">
             <ol ref={stepsRef} className="hp-steps">
               {steps.map((s, i) => (
-                <li key={s.label} className="hp-step" data-align={i % 2 === 0 ? "bottom" : "top"}>
+                /* Zig-zag starts TOP so step 01 sits just below the pinned
+                   title and is visible the moment the section scrolls in. */
+                <li key={s.label} className="hp-step" data-align={i % 2 === 0 ? "top" : "bottom"}>
                   <div className="hp-group">
                     <span className="hp-num" aria-hidden="true">
                       {s.label}

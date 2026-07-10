@@ -18,10 +18,16 @@ export default function HeroStage({
   /** optional layer rendered ABOVE the fade (e.g. a quote that resolves as the
    *  hero dissolves). Pinned with the hero; scatter it against [data-hero-stage]. */
   overlay,
+  /** scale the hero zooms to across the first half of the pin */
+  zoomTo = 1.06,
+  /** blur (px) the hero reaches across the first half of the pin */
+  blurPx = 16,
 }: {
   children: React.ReactNode;
   fadeVh?: number;
   overlay?: React.ReactNode;
+  zoomTo?: number;
+  blurPx?: number;
 }) {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const wrapRef = useRef<HTMLDivElement | null>(null);
@@ -42,8 +48,8 @@ export default function HeroStage({
       // Reach solid colour by ~mid-pin so the overlay quote reads on a clean
       // ground while the back half of the pin holds it.
       fade.style.opacity = String(Math.min(p * 2.2, 1));
-      wrap.style.filter = `blur(${(Math.min(p * 2, 1) * 16).toFixed(2)}px)`;
-      wrap.style.transform = `scale(${(1 + Math.min(p * 2, 1) * 0.06).toFixed(3)})`;
+      wrap.style.filter = `blur(${(Math.min(p * 2, 1) * blurPx).toFixed(2)}px)`;
+      wrap.style.transform = `scale(${(1 + Math.min(p * 2, 1) * (zoomTo - 1)).toFixed(3)})`;
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(apply);
@@ -56,7 +62,7 @@ export default function HeroStage({
       window.removeEventListener("resize", onScroll);
       cancelAnimationFrame(raf);
     };
-  }, []);
+  }, [zoomTo, blurPx]);
 
   return (
     <div

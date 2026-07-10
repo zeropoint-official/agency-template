@@ -80,8 +80,8 @@ export default function PromiseSection() {
           <div className="prom-rise relative md:col-span-5">
             <div className="prom-img relative aspect-[4/5] overflow-hidden rounded-[1.25rem] bg-ink-2">
               <Image
-                src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&q=80&auto=format&fit=crop"
-                alt="The VIVIA founding team at work"
+                src="/assets/hf_20260710_203630_e61fcf07-3592-4c84-a230-5e040f4f5b27.png"
+                alt="VIVIA founder in branded gear"
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 42vw"
@@ -144,18 +144,13 @@ export default function PromiseSection() {
                 us, our full attention, and a brand built like our name is on
                 it too.&rdquo;
               </p>
-              <div className="mt-10 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-                <div>
-                  <p className="font-display text-lg font-bold text-white">
-                    Teran Gilmette &amp; Laura Krecic
-                  </p>
-                  <p className="mt-1 font-mono text-[0.6rem] uppercase tracking-[0.28em] text-white/45">
-                    Co-founders, VIVIA
-                  </p>
-                </div>
-                <a href="#contact" className="ghost-cta text-sm">
-                  Meet the team <span aria-hidden>→</span>
-                </a>
+              <div className="mt-10">
+                <p className="font-display text-lg font-bold text-white">
+                  Teran Gilmette &amp; Laura Krecic
+                </p>
+                <p className="mt-1 font-mono text-[0.6rem] uppercase tracking-[0.28em] text-white/45">
+                  Co-founders, VIVIA
+                </p>
               </div>
             </div>
           </div>

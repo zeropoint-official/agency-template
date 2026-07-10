@@ -26,8 +26,9 @@ const STATS = [
 ] as const;
 
 // normalized beats across the pin (0..1)
-const QUOTE_END = 0.42; // quote fully resolved
-const STAT_AT = [0.52, 0.68, 0.84]; // one stat per scroll step
+const QUOTE_START = 0.18; // hold while the hero zooms/blurs first
+const QUOTE_END = 0.5; // quote fully resolved
+const STAT_AT = [0.58, 0.72, 0.86]; // one stat per scroll step
 const STAT_DUR = 0.1;
 
 export default function HeroOutroQuote({ text }: { text: string }) {
@@ -92,9 +93,9 @@ export default function HeroOutroQuote({ text }: { text: string }) {
               rotationX: 0,
               ease: "expo",
               stagger: { each: 0.01, from: "random" },
-              duration: QUOTE_END,
+              duration: QUOTE_END - QUOTE_START,
             },
-            0
+            QUOTE_START
           );
         }
 

@@ -3,8 +3,7 @@ import { CategoryWipeStack } from "@/components/category-wipe-stack";
 /**
  * WhoWeServe — § Who we serve as the category wipe stack: each industry is a
  * full-screen beat that wipes away bottom-up to reveal the next as you scroll.
- * Copy from VIVIA_Website_Copy_FINAL.pdf. Images are placeholders — swap for
- * real industry shots when available.
+ * Copy from VIVIA_Website_Copy_FINAL.pdf.
  */
 
 const BEATS = [
@@ -15,10 +14,9 @@ const BEATS = [
       "HVAC, plumbing, electric — the trades that keep South Florida running deserve brands that look like it. We make the local favorite look like the obvious choice.",
     ctaLabel: "Schedule your strategy session",
     href: "#contact",
-    bg: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=2560&q=80&auto=format&fit=crop",
-    portrait:
-      "https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=900&q=80&auto=format&fit=crop",
-    portraitAlt: "Technician working on site",
+    bg: "/assets/serve-home-services.png",
+    portrait: "/assets/serve-home-services.png",
+    portraitAlt: "Technician installing a ceiling light in a modern home",
   },
   {
     key: "real-estate",
@@ -27,10 +25,9 @@ const BEATS = [
       "Listings, teams, and brokerages. Your buyers judge the home by the brand that sells it — we make yours the one they trust before the first showing.",
     ctaLabel: "Schedule your strategy session",
     href: "#contact",
-    bg: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=2560&q=80&auto=format&fit=crop",
-    portrait:
-      "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=900&q=80&auto=format&fit=crop",
-    portraitAlt: "Luxury home exterior at dusk",
+    bg: "/assets/serve-real-estate.png",
+    portrait: "/assets/serve-real-estate.png",
+    portraitAlt: "Agent showing a couple a luxury home at golden hour",
   },
   {
     key: "restaurants",
@@ -39,10 +36,9 @@ const BEATS = [
       "Dining rooms, bars, and venues. People eat with their eyes first — we build the brand and the content that fills the room on a Tuesday.",
     ctaLabel: "Schedule your strategy session",
     href: "#contact",
-    bg: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=2560&q=80&auto=format&fit=crop",
-    portrait:
-      "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=80&auto=format&fit=crop",
-    portraitAlt: "Upscale restaurant interior",
+    bg: "/assets/serve-hospitality.png",
+    portrait: "/assets/serve-hospitality.png",
+    portraitAlt: "Upscale restaurant interior at evening service",
   },
 ];
 
