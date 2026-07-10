@@ -405,12 +405,14 @@ const css = `
 .ft-socialLink svg { width: 1.5em; height: 1.5em; }
 .ft-socialLink:hover { color: var(--ft-accent, #e5e4e2); }
 
-/* Bottom row: privacy | wordmark | terms. */
+/* Bottom row: privacy | wordmark | terms. Pinned to the card bottom so the
+   wordmark bleeds off the edge even when no social row pools the gap. */
 .ft-bottom {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: end;
   column-gap: 2rem;
+  margin-top: auto;
 }
 .ft-legalLink {
   justify-self: start;
@@ -445,13 +447,22 @@ const css = `
 
 /* ===== Small screens ===== */
 @media (max-width: 768px) {
-  .ft-meta { flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+  /* Center the ask in the space above the card and keep the button clear of it. */
+  .ft-cta {
+    justify-content: center;
+    padding-top: 1.5rem;
+    padding-bottom: 2.5rem;
+    gap: 1.25rem;
+  }
+  /* Let the card size to its content instead of forcing 42svh, which squeezed
+     the CTA into the card edge on short viewports. */
+  .ft-card { min-height: 0; padding: 1.5rem 1.5rem 0; }
+  .ft-meta { flex-wrap: wrap; justify-content: center; text-align: center; gap: 0.4rem 1rem; }
   .ft-rule { display: none; }
-  .ft-nav { justify-content: center; gap: 1rem 2rem; }
-  .ft-card { padding-inline: 2rem; }
-  .ft-bottom { grid-template-columns: 1fr 1fr; align-items: center; row-gap: 1.5rem; }
-  .ft-legalLink { order: 1; padding-bottom: 0; }
-  .ft-legalLink:last-child { order: 2; }
+  .ft-nav { justify-content: center; gap: 1.1rem 1.9rem; margin-top: 1.75rem; }
+  .ft-bottom { grid-template-columns: 1fr 1fr; align-items: center; row-gap: 1.75rem; margin-top: 2.25rem; }
+  .ft-legalLink { order: 1; padding-bottom: 0; justify-self: center; }
+  .ft-legalLink:last-child { order: 2; justify-self: center; }
   .ft-wordmark { order: 3; grid-column: 1 / -1; }
 }
 `;

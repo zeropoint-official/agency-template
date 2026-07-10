@@ -130,8 +130,10 @@ export default function HeroOutroQuote({ text }: { text: string }) {
   return (
     <div ref={root} className="pointer-events-none absolute inset-0 z-30">
       {/* the quote — centered, resolves first */}
+      {/* On mobile the stats stack from the bottom, so lift the quote's
+          centering zone above them; on md+ there's room to truly center. */}
       <div
-        className="absolute inset-0 flex items-center justify-center px-6 md:px-12"
+        className="absolute inset-0 flex items-center justify-center px-6 pb-[34vh] md:px-12 md:pb-0"
         style={{ perspective: "1000px" }}
       >
         <p
@@ -144,10 +146,10 @@ export default function HeroOutroQuote({ text }: { text: string }) {
       </div>
 
       {/* the proof — bottom-left, white figures, one per scroll step */}
-      <div className="absolute bottom-8 left-6 flex flex-col gap-5 md:bottom-12 md:left-12 md:gap-7">
+      <div className="absolute bottom-8 left-6 flex flex-col gap-4 md:bottom-12 md:left-12 md:gap-7">
         {STATS.map((s) => (
           <div key={s.label} data-stat className="will-change-[opacity,transform,filter]">
-            <span className="block font-display font-bold leading-none tracking-[-0.02em] text-white text-[clamp(1.9rem,3.6vw,3.2rem)]">
+            <span className="block font-display font-bold leading-none tracking-[-0.02em] text-white text-[clamp(1.7rem,3.6vw,3.2rem)]">
               {s.value}
             </span>
             <span
