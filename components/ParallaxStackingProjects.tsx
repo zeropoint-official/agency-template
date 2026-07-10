@@ -39,7 +39,7 @@ const GIATS_BG = "#0a0a0a";
    always dark-backed (GIATS_BG) with light copy. ── */
 
 const THEMES = {
-  dark: { pageBg: "#000", frame: "#000" },
+  dark: { pageBg: "#08050f", frame: "#08050f" }, // VIVIA ink surface
   light: { pageBg: "#f4f3ee", frame: "#f4f3ee" },
 } as const;
 
@@ -172,8 +172,8 @@ export default function ParallaxStackingProjects({
           <Link
             key={project.id}
             href={project.href}
-            target="_blank"
-            rel="noopener noreferrer"
+            target={project.href.startsWith("http") ? "_blank" : undefined}
+            rel={project.href.startsWith("http") ? "noopener noreferrer" : undefined}
             aria-label={`View ${project.title}`}
             className="proj-card"
             style={{
@@ -184,10 +184,21 @@ export default function ParallaxStackingProjects({
               padding: 0,
               cursor: "pointer",
               contain: "paint", // CRUCIAL — clips both canvas AND sticky content
+              // Dark surface the image sits on at rest (giats has its fluid shader
+              // here); the glass veil over the image provides the dimming, and this
+              // dark backing is what keeps the frosted veil reading dark (not grey)
+              // on both themes. Cards are square + gapless so the stack reads as one
+              // continuous panel — only the first/last background image rounds its
+              // outer corners.
               backgroundColor: GIATS_BG,
             }}
           >
-            {/* ── Projects Wrap — the pinned copy, painted in front of the canvas ── */}
+            {/* ── Projects Wrap — the pinned copy, painted in front of the canvas ──
+                This div is position: absolute and extends FAR beyond the card
+                (via calculated height/top). The sticky child inside pins to the
+                viewport while scrolling. Because the parent card has contain: paint,
+                the sticky content is only VISIBLE within the card's bounds — creating
+                the illusion that one front card swaps content as backgrounds change. */}
             <div
               style={{
                 position: "absolute",
@@ -195,6 +206,8 @@ export default function ParallaxStackingProjects({
                 right: 0,
                 width: "100%",
                 pointerEvents: "none",
+                // no zIndex / willChange here — keeping this layer free of a
+                // stacking context lets the title's mix-blend reach the canvas
                 height: getProjectsWrapHeight(index),
                 top: getProjectsWrapTop(index),
               }}
@@ -278,7 +291,7 @@ export default function ParallaxStackingProjects({
                     >
                       <span
                         style={{
-                          fontFamily: "var(--font-geist-mono), monospace",
+                          fontFamily: "var(--font-jbmono), monospace",
                           fontSize: 10,
                           letterSpacing: "0.25em",
                           textTransform: "uppercase",
@@ -335,6 +348,8 @@ export default function ParallaxStackingProjects({
                           fontWeight: 800,
                           fontSize: "clamp(150px, 18vw, 260px)",
                           lineHeight: 1,
+                          /* white tones, legible on any background — theme colour
+                             ignored here */
                           color: "rgba(255,255,255,0.07)",
                           userSelect: "none",
                           pointerEvents: "none",
@@ -345,7 +360,7 @@ export default function ParallaxStackingProjects({
 
                       <span
                         style={{
-                          fontFamily: "var(--font-geist-mono), monospace",
+                          fontFamily: "var(--font-jbmono), monospace",
                           fontSize: 11,
                           letterSpacing: "0.3em",
                           textTransform: "uppercase",
@@ -383,8 +398,7 @@ export default function ParallaxStackingProjects({
                             <span
                               key={tag}
                               style={{
-                                fontFamily:
-                                  "var(--font-geist-mono), monospace",
+                                fontFamily: "var(--font-jbmono), monospace",
                                 fontSize: 10,
                                 letterSpacing: "0.1em",
                                 textTransform: "uppercase",

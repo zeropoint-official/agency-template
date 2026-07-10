@@ -28,10 +28,10 @@
   --color-foreground: var(--foreground);
 
   /* Type roles */
-  --font-display: var(--font-syne);
-  --font-sans: var(--font-manrope);
+  --font-display: var(--font-elms); /* Elms Sans — headings & display */
+  --font-sans: var(--font-inter); /* Inter — body */
   --font-serif: var(--font-instrument-serif);
-  --font-mono: var(--font-geist-mono);
+  --font-mono: var(--font-jbmono); /* JetBrains Mono — all mono labels site-wide */
 }
 
 /* 3-stop accent gradient reused by text + rules + dots + buttons */
@@ -226,9 +226,9 @@ body {
   border: 0 solid rgba(255, 255, 255, 0.28);
 }
 
-/* ── ParallaxStackingProjects (kept for reuse) ────────────────────────── */
+/* ── ParallaxStackingProjects (services stack) ────────────────────────── */
 :root {
-  --font-monument: var(--font-syne);
+  --font-monument: var(--font-elms); /* big titles + watermark numbers */
 }
 .proj-canvas {
   will-change: transform;
@@ -314,6 +314,32 @@ body {
   to {
     transform: scaleY(1);
   }
+}
+
+/* ── Reveal footer — VIVIA skin ───────────────────────────────────────── */
+:root {
+  --ft-bg: #08050f;
+  --ft-fg: #f4f2fa;
+  --ft-muted: rgba(244, 242, 250, 0.6);
+  --ft-accent: #22d3ee;
+  --ft-border: rgba(255, 255, 255, 0.14);
+  --ft-glass: rgba(244, 241, 234, 0.07);
+  --ft-font-heading: var(--font-elms), sans-serif;
+  --ft-font-body: var(--font-inter), sans-serif;
+  --ft-fw-heading: 600;
+}
+
+/* ── Custom cursor ────────────────────────────────────────────────────── */
+/* Hide the native cursor only when our JS cursor is active (fine pointers). */
+.has-custom-cursor,
+.has-custom-cursor * {
+  cursor: none !important;
+}
+/* Ring swells over interactive targets (links, buttons, inputs). */
+.cursor-ring[data-active="1"] {
+  width: 3.75rem;
+  height: 3.75rem;
+  border-color: rgba(139, 92, 246, 0.8);
 }
 
 /* ── Reduced motion: neutralise everything ────────────────────────────── */

@@ -1,18 +1,27 @@
 import type { Metadata } from "next";
-import { Syne, Manrope, Instrument_Serif, Geist_Mono } from "next/font/google";
+import { Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
+import CustomCursor from "@/components/CustomCursor";
 
-const syne = Syne({
-  variable: "--font-syne",
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+// Elms Sans (OFL) — the display face: headings, wordmarks, watermark numerals.
+const elmsSans = localFont({
+  src: [
+    { path: "./fonts/ElmsSans-Variable.ttf", weight: "100 900", style: "normal" },
+    { path: "./fonts/ElmsSans-Italic-Variable.ttf", weight: "100 900", style: "italic" },
+  ],
+  variable: "--font-elms",
   display: "swap",
 });
 
-const manrope = Manrope({
-  variable: "--font-manrope",
-  subsets: ["latin"],
+// Inter (OFL) — the body face.
+const inter = localFont({
+  src: [
+    { path: "./fonts/Inter-Variable.ttf", weight: "100 900", style: "normal" },
+    { path: "./fonts/Inter-Italic-Variable.ttf", weight: "100 900", style: "italic" },
+  ],
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -24,9 +33,11 @@ const instrumentSerif = Instrument_Serif({
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+// JetBrains Mono (OFL) — all mono labels (nav, eyebrows, tags, counters).
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jbmono",
   subsets: ["latin"],
+  weight: ["500", "600", "700"],
   display: "swap",
 });
 
@@ -44,10 +55,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${syne.variable} ${manrope.variable} ${instrumentSerif.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${elmsSans.variable} ${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-ink text-foreground">
         <SmoothScroll />
+        <CustomCursor />
         {children}
       </body>
     </html>
