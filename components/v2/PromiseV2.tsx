@@ -140,10 +140,10 @@ export default function PromiseV2() {
               <figcaption className="mt-7 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
                 <div>
                   <p className="font-display text-lg font-bold uppercase tracking-wide">
-                    Teran Gilmette &amp; Laura Krecic
+                    Teran Gilmette
                   </p>
                   <p className="mt-1 font-mono text-[0.6rem] uppercase tracking-[0.28em] text-white/45">
-                    Founders · VIVIA · South Florida
+                    Founder · VIVIA · South Florida
                   </p>
                 </div>
                 <a

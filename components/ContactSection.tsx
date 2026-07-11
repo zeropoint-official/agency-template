@@ -14,7 +14,8 @@ if (typeof window !== "undefined") {
  * in large type, service + budget pills, and a full-width display-type
  * submit row — the same row language as the pricing/services ledgers.
  * Full-viewport so anchor jumps land cleanly (no half-revealed footer
- * below). Submit opens a pre-filled email until a CRM is wired in.
+ * below). Submit POSTs to /api/contact, which emails the admins and
+ * sends the lead a confirmation via Resend.
  */
 
 const SERVICES = [
@@ -80,6 +81,7 @@ export default function ContactSection() {
   });
   const [services, setServices] = useState<string[]>([]);
   const [budget, setBudget] = useState<string | null>(null);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
   useLayoutEffect(() => {
     const el = root.current;
@@ -114,26 +116,27 @@ export default function ContactSection() {
   const toggleService = (s: string) =>
     setServices((cur) => (cur.includes(s) ? cur.filter((x) => x !== s) : [...cur, s]));
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Until a CRM endpoint exists, open a pre-filled email.
-    const body = encodeURIComponent(
-      [
-        `Name: ${form.name}`,
-        `Business: ${form.business}`,
-        `Email: ${form.email}`,
-        form.phone && `Phone: ${form.phone}`,
-        `Interested in: ${services.length ? services.join(", ") : "Not sure yet"}`,
-        budget && `Budget: ${budget}`,
-        "",
-        form.message,
-      ]
-        .filter(Boolean)
-        .join("\n")
-    );
-    window.location.href = `mailto:info@kona-verse.com?subject=${encodeURIComponent(
-      "Strategy session — " + (form.business || form.name)
-    )}&body=${body}`;
+    if (status === "sending" || status === "sent") return;
+    setStatus("sending");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...form,
+          services,
+          budget: budget ?? "",
+          // honeypot — stays empty for humans
+          website: (e.target as HTMLFormElement).website?.value ?? "",
+        }),
+      });
+      if (!res.ok) throw new Error(`Request failed (${res.status})`);
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    }
   };
 
   const set =
@@ -194,6 +197,15 @@ export default function ContactSection() {
 
         {/* ── the ledger form ── */}
         <form onSubmit={submit} className="mt-14 border-t border-white/10 md:mt-20">
+          {/* honeypot — invisible to humans, tempting to bots */}
+          <input
+            type="text"
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className="absolute left-[-9999px] h-0 w-0 opacity-0"
+          />
           <FieldRow n="01" label="Who you are">
             <div className="grid gap-x-12 gap-y-6 sm:grid-cols-2">
               <div>
@@ -316,27 +328,53 @@ export default function ContactSection() {
 
           {/* ── the submit — full-width paper bar, unmistakably a button ── */}
           <div className="ct-rise pt-10 md:pt-12">
-            <button
-              type="submit"
-              className="group relative block w-full cursor-pointer overflow-hidden bg-[#f4f2fa] px-6 py-6 text-left transition-colors duration-300 hover:bg-white md:px-10 md:py-8"
-            >
-              <span className="relative flex items-center justify-between gap-6">
-                <span>
-                  <span className="block font-display font-bold uppercase leading-[1.05] tracking-[-0.01em] text-[#08050f] text-[clamp(1.15rem,2.6vw,2rem)]">
-                    Schedule your strategy session
+            {status === "sent" ? (
+              <div
+                className="relative block w-full overflow-hidden px-6 py-6 text-left md:px-10 md:py-8"
+                style={{ background: "var(--accent-grad)" }}
+                role="status"
+              >
+                <span className="block font-display font-bold uppercase leading-[1.05] tracking-[-0.01em] text-[#08050f] text-[clamp(1.15rem,2.6vw,2rem)]">
+                  Message received &#10003;
+                </span>
+                <span className="mt-2 block font-mono text-[0.56rem] uppercase tracking-[0.24em] text-[#08050f]/70">
+                  Check your inbox — confirmation on the way · We reply within 24 hours
+                </span>
+              </div>
+            ) : (
+              <button
+                type="submit"
+                disabled={status === "sending"}
+                className="group relative block w-full cursor-pointer overflow-hidden bg-[#f4f2fa] px-6 py-6 text-left transition-colors duration-300 hover:bg-white disabled:cursor-wait disabled:opacity-70 md:px-10 md:py-8"
+              >
+                <span className="relative flex items-center justify-between gap-6">
+                  <span>
+                    <span className="block font-display font-bold uppercase leading-[1.05] tracking-[-0.01em] text-[#08050f] text-[clamp(1.15rem,2.6vw,2rem)]">
+                      {status === "sending"
+                        ? "Sending…"
+                        : "Schedule your strategy session"}
+                    </span>
+                    <span className="mt-2 block font-mono text-[0.56rem] uppercase tracking-[0.24em] text-[#08050f]/60">
+                      Free strategy call · No commitment required
+                    </span>
                   </span>
-                  <span className="mt-2 block font-mono text-[0.56rem] uppercase tracking-[0.24em] text-[#08050f]/60">
-                    Free strategy call · No commitment required
+                  <span
+                    aria-hidden
+                    className="shrink-0 text-[1.05rem] text-[#08050f] transition-transform duration-500 group-hover:translate-x-1"
+                  >
+                    &#9670;
                   </span>
                 </span>
-                <span
-                  aria-hidden
-                  className="shrink-0 text-[1.05rem] text-[#08050f] transition-transform duration-500 group-hover:translate-x-1"
-                >
-                  &#9670;
-                </span>
-              </span>
-            </button>
+              </button>
+            )}
+            {status === "error" && (
+              <p
+                role="alert"
+                className="mt-4 font-mono text-[0.64rem] uppercase tracking-[0.24em] text-[#f87171]"
+              >
+                Something went wrong — please try again or email us directly.
+              </p>
+            )}
           </div>
         </form>
 

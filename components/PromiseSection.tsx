@@ -94,7 +94,7 @@ export default function PromiseSection() {
                 }}
               />
               <span className="absolute bottom-5 left-5 font-mono text-[0.6rem] uppercase tracking-[0.28em] text-white/70">
-                Teran & Laura · Founders
+                Teran · Founder
               </span>
             </div>
 
@@ -146,10 +146,10 @@ export default function PromiseSection() {
               </p>
               <div className="mt-10">
                 <p className="font-display text-lg font-bold text-white">
-                  Teran Gilmette &amp; Laura Krecic
+                  Teran Gilmette
                 </p>
                 <p className="mt-1 font-mono text-[0.6rem] uppercase tracking-[0.28em] text-white/45">
-                  Co-founders, VIVIA
+                  Founder, VIVIA
                 </p>
               </div>
             </div>
