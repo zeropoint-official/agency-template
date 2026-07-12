@@ -380,8 +380,8 @@ export default function ContactSection() {
 
         {/* ── meta strip ── */}
         <div className="ct-rise mt-10 flex flex-wrap gap-x-12 gap-y-4 font-mono text-[0.64rem] uppercase tracking-[0.24em] text-white/45">
-          <a href="mailto:info@kona-verse.com" className="transition-colors hover:text-white">
-            info@kona-verse.com
+          <a href="mailto:info@viviaagency.com" className="transition-colors hover:text-white">
+            info@viviaagency.com
           </a>
           <span>Fort Lauderdale · South Florida</span>
         </div>

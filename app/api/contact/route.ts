@@ -13,8 +13,8 @@ import {
  * must not fail; the confirmation is best-effort.
  */
 
-const FROM = process.env.CONTACT_FROM_EMAIL ?? "VIVIA <vivia@webliftagency.com>";
-const ADMIN_TO = (process.env.CONTACT_ADMIN_EMAILS ?? "akyriakouu@gmail.com")
+const FROM = process.env.CONTACT_FROM_EMAIL ?? "VIVIA <info@viviaagency.com>";
+const ADMIN_TO = (process.env.CONTACT_ADMIN_EMAILS ?? "teran@terangilmette.com,akyriakouu@gmail.com")
   .split(",")
   .map((s) => s.trim())
   .filter(Boolean);

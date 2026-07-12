@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import localFont from "next/font/local";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import CustomCursor from "@/components/CustomCursor";
@@ -61,6 +62,7 @@ export default function RootLayout({
         <SmoothScroll />
         <CustomCursor />
         {children}
+        <Analytics />
       </body>
     </html>
   );
