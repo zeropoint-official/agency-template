@@ -43,6 +43,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.viviaagency.com"),
   title: "VIVIA — Design. Build. Automate.",
   description:
     "Most agencies hand you a website and disappear. VIVIA builds your brand world — design, social media, and automation engineered to grow your business. South Florida's premier AI agency.",
