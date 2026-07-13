@@ -55,10 +55,13 @@ function LocalClock() {
 }
 
 /* Portrait cut for phones; the widescreen portal loop everywhere else.
-   The src is only ever set client-side so a phone never downloads both. */
+   Streamed from Cloudflare R2 (range requests) instead of bundling ~MBs of
+   mp4 into the deploy. The src is only ever set client-side so a phone
+   never downloads both. */
 const VIDEO_SRC = {
-  desktop: "/assets/hero-portal.mp4",
-  mobile: "/assets/hero-portal-mobile.mp4",
+  desktop: "https://pub-aa0fd8d68b214268a209deacc9084bf2.r2.dev/hero-portal.mp4",
+  mobile:
+    "https://pub-aa0fd8d68b214268a209deacc9084bf2.r2.dev/hero-portal-mobile.mp4",
 };
 
 export default function HeroPortal() {
@@ -86,7 +89,21 @@ export default function HeroPortal() {
     };
     applySrc();
     mq.addEventListener("change", applySrc);
-    return () => mq.removeEventListener("change", applySrc);
+
+    // When autoplay is blocked (iOS Low Power Mode, Android data saver) the
+    // browser leaves the poster up with an inert play glyph. Any tap on the
+    // page counts as a gesture, so use the first one to kick the loop off.
+    const resume = () => {
+      if (!reduce && v.paused) v.play().catch(() => {});
+    };
+    window.addEventListener("pointerdown", resume, { passive: true });
+    window.addEventListener("touchend", resume, { passive: true });
+
+    return () => {
+      mq.removeEventListener("change", applySrc);
+      window.removeEventListener("pointerdown", resume);
+      window.removeEventListener("touchend", resume);
+    };
   }, []);
 
   return (
