@@ -14,7 +14,7 @@ if (typeof window !== "undefined") {
  * (index · service · description · gradient price), each click-to-expand
  * into a "what's included" breakdown + CTA, then the Full Brand Package as
  * a gradient-bordered flagship panel with a ghost "05" numeral and spec
- * strip. Copy from VIVIA_Website_Copy_FINAL.pdf.
+ * strip.
  */
 
 const TIERS = [
@@ -22,9 +22,9 @@ const TIERS = [
     n: "01",
     name: "Website design",
     desc: "A cinematic, conversion-focused website that makes your business the obvious choice before a competitor gets a callback.",
-    price: "$1,797",
+    price: "$1,500",
     pre: "Starting at",
-    note: "+ $197/mo hosting & support",
+    note: "+ $150/mo hosting & support",
     includes: [
       "A cinematic custom design that makes competitors nervous",
       "Conversion architecture that turns browsers into booked calls",
@@ -34,41 +34,41 @@ const TIERS = [
   },
   {
     n: "02",
-    name: "Social media",
-    desc: "750M+ views generated. Full profile buildouts to ongoing content that grows your audience.",
-    price: "$497",
+    name: "Web development",
+    desc: "Custom web apps and e-commerce builds engineered to hold up under real traffic, not just look good in a mockup.",
+    price: "$2,500",
     pre: "Starting at",
     note: "Custom quote based on scope",
     includes: [
-      "Professional editing that hooks viewers in the first 3 seconds",
-      "Full FB & IG brand buildout — profile, highlights, bio, CTA links",
-      "Cinematic content plus branded graphic templates",
-      "1-on-1 social media coaching so you know what drives results",
+      "Modern, maintainable code — nothing held together with plugins",
+      "E-commerce and web app builds, not just marketing pages",
+      "Performance and accessibility baked in from the first commit",
+      "A 1-on-1 technical walkthrough so you understand what you own",
     ],
   },
   {
     n: "03",
     name: "Branding",
-    desc: "A complete Brand World — logo, colors, fonts, messaging, and print assets built to make your business unforgettable.",
-    price: "$1,497",
+    desc: "A complete brand system — logo, colors, fonts, messaging, and a UI kit built to make your business unforgettable.",
+    price: "$1,000",
     pre: "Starting at",
     note: "Custom quote based on scope",
     includes: [
       "A custom logo that represents who you are and commands respect",
       "Colors, fonts, messaging, and guidelines for total consistency",
-      "Vehicle wraps, uniforms, business cards, and print materials",
+      "A full UI kit and design system your team can actually use",
       "A 1-on-1 branding consultation with an expert",
     ],
   },
   {
     n: "04",
-    name: "AI automation",
+    name: "Automation",
     desc: "Lead follow-up, appointment booking, email automation, and CRM pipelines that run 24/7 — never miss another opportunity.",
     price: "Call for pricing",
     pre: "",
     note: "Schedule a strategy call for your custom package",
     includes: [
-      "AI-powered lead response that texts and emails within 60 seconds",
+      "Automated lead response that texts and emails within minutes",
       "Automated appointment booking that fills your calendar",
       "A fully built CRM pipeline customized to your business",
       "A 1-on-1 automation audit — find where you're leaking time & money",
@@ -78,12 +78,12 @@ const TIERS = [
 
 const BUNDLE = {
   n: "05",
-  name: "Full brand package",
-  desc: "All four services working together. The complete VIVIA experience — design, content, brand, and automation as one cohesive system.",
+  name: "Full package",
+  desc: "All four services working together — design, development, brand, and automation as one cohesive system.",
   price: "Custom quote",
   pre: "Let’s build a",
   note: "Schedule a strategy call",
-  systems: ["Website design", "Social media", "Branding", "AI automation"],
+  systems: ["Website design", "Web development", "Branding", "Automation"],
 };
 
 export default function PricingSection() {
@@ -150,7 +150,7 @@ export default function PricingSection() {
               <span>§ 06 — Pricing</span>
             </div>
             <h2 className="max-w-[22ch] font-display font-bold uppercase leading-[1.02] tracking-[-0.015em] text-white text-[clamp(2rem,5vw,4rem)]">
-              Built for local businesses{" "}
+              Built for businesses{" "}
               <span className="text-accent shimmer">serious about growth</span>
             </h2>
           </div>
@@ -322,7 +322,7 @@ export default function PricingSection() {
               <div className="relative grid gap-10 md:grid-cols-12 md:items-end">
                 <div className="md:col-span-7">
                   <span className="font-mono text-[0.6rem] uppercase tracking-[0.3em] text-white/40">
-                    <span className="text-accent">{BUNDLE.n}</span> · The complete VIVIA
+                    <span className="text-accent">{BUNDLE.n}</span> · The complete
                     experience
                   </span>
                   <h3 className="mt-6 max-w-[14ch] font-display font-bold uppercase leading-[1.04] tracking-[-0.015em] text-white text-[clamp(1.8rem,3.4vw,3rem)]">

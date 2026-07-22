@@ -11,9 +11,9 @@ if (typeof window !== "undefined") {
 
 /**
  * PromiseSection — § Our Promise on the ink surface.
- * Left: founder photo (placeholder) drifting in its frame, with a slowly
- * rotating "VIVIA guarantee" stamp pinned to its corner. Right: the letter
- * on a lifted dark card, serif-accented. Copy from VIVIA_Website_Copy_FINAL.pdf.
+ * Left: an atmospheric work shot drifting in its frame, with a slowly
+ * rotating guarantee stamp pinned to its corner. Right: the letter on a
+ * lifted dark card, serif-accented.
  */
 
 export default function PromiseSection() {
@@ -80,8 +80,8 @@ export default function PromiseSection() {
           <div className="prom-rise relative md:col-span-5">
             <div className="prom-img relative aspect-[4/5] overflow-hidden rounded-[1.25rem] bg-ink-2">
               <Image
-                src="/assets/hf_20260710_203630_e61fcf07-3592-4c84-a230-5e040f4f5b27.png"
-                alt="VIVIA founder in branded gear"
+                src="/assets/about-work.jpg"
+                alt="Hands typing on a laptop keyboard"
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 42vw"
@@ -94,7 +94,7 @@ export default function PromiseSection() {
                 }}
               />
               <span className="absolute bottom-5 left-5 font-mono text-[0.6rem] uppercase tracking-[0.28em] text-white/70">
-                Teran · Founder
+                At work
               </span>
             </div>
 
@@ -111,7 +111,7 @@ export default function PromiseSection() {
                   letterSpacing="2.6"
                   style={{ fontFamily: "var(--font-jbmono), monospace", textTransform: "uppercase" }}
                 >
-                  <textPath href="#stampCircle">The VIVIA guarantee · all in ·</textPath>
+                  <textPath href="#stampCircle">The studio guarantee · all in ·</textPath>
                 </text>
                 <text
                   x="50"
@@ -122,7 +122,7 @@ export default function PromiseSection() {
                   fontWeight="700"
                   style={{ fontFamily: "var(--font-elms), sans-serif" }}
                 >
-                  V.
+                  S.
                 </text>
                 <linearGradient id="stampGrad" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0%" stopColor="#8b5cf6" />
@@ -146,10 +146,10 @@ export default function PromiseSection() {
               </p>
               <div className="mt-10">
                 <p className="font-display text-lg font-bold text-white">
-                  Teran Gilmette
+                  Jordan Blake
                 </p>
                 <p className="mt-1 font-mono text-[0.6rem] uppercase tracking-[0.28em] text-white/45">
-                  Founder, VIVIA
+                  Founder, Studio
                 </p>
               </div>
             </div>

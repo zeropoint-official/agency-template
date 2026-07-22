@@ -7,13 +7,13 @@ import { useEffect, useState } from "react";
  * tight tracking; logo far-left, links centered, an underlined arrow-CTA far-right.
  * Transparent over the hero, with a frosted state once you scroll off the top.
  *
- * Motion/system extracted from eleos.la; all copy/branding below is VIVIA's own.
+ * Motion/system extracted from eleos.la; copy/branding below is placeholder.
  * The entrance (fade-in) is driven by SiteIntro via the [data-nav] hook.
  */
 
 // ← replace with your content
 const CONTENT = {
-  logo: "VIVIA",
+  logo: "STUDIO",
   links: [
     { label: "Who we serve", href: "#serve" },
     { label: "Services", href: "#services" },

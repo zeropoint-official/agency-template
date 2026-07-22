@@ -13,8 +13,8 @@ import HeroOutroQuote from "./HeroOutroQuote";
  *   3. the proof stats step in bottom-left, one per scroll notch, then the
  *      pin releases into the next section
  *
- * The video (dark storm sky, neon portal, VIVIA glyph) carries the section;
- * everything layered on top stays out of the portal's way: copy is anchored
+ * The background video carries the section; everything layered on top stays
+ * out of the portal's way: copy is anchored
  * to the bottom-left, meta labels sit in the corners, and a scrim fades the
  * frame into the ink surface below so the next section reads as one canvas.
  *
@@ -24,19 +24,18 @@ import HeroOutroQuote from "./HeroOutroQuote";
  */
 
 const CONTENT = {
-  kicker: "Web · Social · AI Automation",
-  headline: ["Design. Build.", "Automate."],
-  place: "South Florida",
+  kicker: "Web Design · Development · Growth",
+  headline: ["Design. Build.", "Launch."],
   scroll: "Scroll",
   outro: "We don’t just build websites. We build brand worlds that win.",
 };
 
-/** Ticking local (EST) clock — mounts empty, then updates each second. */
+/** Ticking UTC clock — mounts empty, then updates each second. */
 function LocalClock() {
   const [time, setTime] = useState("");
   useEffect(() => {
     const fmt = new Intl.DateTimeFormat("en-US", {
-      timeZone: "America/New_York",
+      timeZone: "UTC",
       hour: "2-digit",
       minute: "2-digit",
       second: "2-digit",
@@ -54,15 +53,10 @@ function LocalClock() {
   );
 }
 
-/* Portrait cut for phones; the widescreen portal loop everywhere else.
-   Streamed from Cloudflare R2 (range requests) instead of bundling ~MBs of
-   mp4 into the deploy. The src is only ever set client-side so a phone
-   never downloads both. */
-const VIDEO_SRC = {
-  desktop: "https://pub-aa0fd8d68b214268a209deacc9084bf2.r2.dev/hero-portal.mp4",
-  mobile:
-    "https://pub-aa0fd8d68b214268a209deacc9084bf2.r2.dev/hero-portal-mobile.mp4",
-};
+/* One cut for every breakpoint. Streamed from Cloudflare R2 (range
+   requests) instead of bundling ~7MB of mp4 into the deploy. */
+const VIDEO_SRC =
+  "https://pub-aa0fd8d68b214268a209deacc9084bf2.r2.dev/agency-template/hero-backround.mp4";
 
 export default function HeroPortal() {
   const video = useRef<HTMLVideoElement>(null);
@@ -71,24 +65,15 @@ export default function HeroPortal() {
     const v = video.current;
     if (!v) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const mq = window.matchMedia("(max-width: 767px)"); // Tailwind's md breakpoint
 
-    // Pick the cut for the current breakpoint; re-pick if it changes
-    // (e.g. tablet rotation crossing md).
-    const applySrc = () => {
-      const want = mq.matches ? VIDEO_SRC.mobile : VIDEO_SRC.desktop;
-      if (v.src.endsWith(want)) return;
-      v.src = want;
-      v.load();
-      if (reduce) {
-        v.pause();
-      } else {
-        // iOS low-power mode blocks autoplay; nudge it and fall back to the poster.
-        v.play().catch(() => {});
-      }
-    };
-    applySrc();
-    mq.addEventListener("change", applySrc);
+    v.src = VIDEO_SRC;
+    v.load();
+    if (reduce) {
+      v.pause();
+    } else {
+      // iOS low-power mode blocks autoplay; nudge it and fall back to the poster.
+      v.play().catch(() => {});
+    }
 
     // When autoplay is blocked (iOS Low Power Mode, Android data saver) the
     // browser leaves the poster up with an inert play glyph. Any tap on the
@@ -100,7 +85,6 @@ export default function HeroPortal() {
     window.addEventListener("touchend", resume, { passive: true });
 
     return () => {
-      mq.removeEventListener("change", applySrc);
       window.removeEventListener("pointerdown", resume);
       window.removeEventListener("touchend", resume);
     };
@@ -118,7 +102,7 @@ export default function HeroPortal() {
         <video
           ref={video}
           className="absolute inset-0 h-full w-full object-cover"
-          poster="/assets/hero-portal-poster.jpg"
+          poster="/assets/hero-poster.jpg"
           autoPlay
           muted
           loop
@@ -161,7 +145,7 @@ export default function HeroPortal() {
               {CONTENT.scroll} ↓
             </span>
             <span className="hidden sm:block">
-              {CONTENT.place} — <LocalClock />
+              UTC — <LocalClock />
             </span>
           </div>
 

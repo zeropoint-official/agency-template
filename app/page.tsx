@@ -57,7 +57,7 @@ export default function Home() {
             social → nav → hairline → meta → CTA). ── */}
       <RevealFooter
         headline="Step inside the build."
-        sub="Design, social media, and automation — engineered to grow your business. South Florida first."
+        sub="Web design, development, and automation — engineered to grow your business."
         buttonLabel="Book a call"
         ctaHref="#contact"
         links={[
@@ -72,8 +72,8 @@ export default function Home() {
           { label: "Terms", href: "#" },
         ]}
         rights="All rights reserved"
-        copyrightName="VIVIA · South Florida"
-        wordmark="VIVIA"
+        copyrightName="Studio"
+        wordmark="STUDIO"
         bgImage="/hero/bg.png"
       />
     </>

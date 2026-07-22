@@ -3,7 +3,6 @@ import { CategoryWipeStack } from "@/components/category-wipe-stack";
 /**
  * WhoWeServe — § Who we serve as the category wipe stack: each industry is a
  * full-screen beat that wipes away bottom-up to reveal the next as you scroll.
- * Copy from VIVIA_Website_Copy_FINAL.pdf.
  */
 
 const BEATS = [
@@ -11,7 +10,7 @@ const BEATS = [
     key: "home-services",
     title: "Home service businesses",
     paragraph:
-      "HVAC, plumbing, electric — the trades that keep South Florida running deserve brands that look like it. We make the local favorite look like the obvious choice.",
+      "HVAC, plumbing, electric — the trades deserve brands that look the part. We make the local favorite look like the obvious choice.",
     ctaLabel: "Schedule your strategy session",
     href: "#contact",
     bg: "/assets/serve-home-services.png",
@@ -49,7 +48,7 @@ export default function WhoWeServe() {
       className="relative bg-ink"
       style={
         {
-          // re-skin the wipe stack with VIVIA tokens
+          // re-skin the wipe stack with the site's ink tokens
           "--wipe-bg": "#08050f",
           "--wipe-fg": "#f4f2fa",
           "--wipe-font-heading": "var(--font-elms), sans-serif",
@@ -63,7 +62,7 @@ export default function WhoWeServe() {
       <div className="mx-auto max-w-[1400px] px-6 pb-14 pt-24 md:px-12 md:pb-20 md:pt-36">
         <div className="mb-8 flex items-center gap-3 font-mono text-[0.62rem] uppercase tracking-[0.32em] text-white/45">
           <span className="h-px w-10" style={{ background: "var(--accent-grad)" }} />
-          <span>§ 02 — Elevating local businesses in South Florida</span>
+          <span>§ 02 — Who we build for</span>
         </div>
         <h2 className="max-w-[14ch] font-display font-bold uppercase leading-[1.02] tracking-[-0.015em] text-white text-[clamp(2rem,5.6vw,4.4rem)]">
           We love <span className="text-accent shimmer">serving</span> our

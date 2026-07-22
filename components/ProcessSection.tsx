@@ -5,7 +5,6 @@ import { HorizontalProcess } from "@/components/horizontal-process";
  * top-left while the three giant numbered steps slide past in a zig-zag and a
  * gradient progress line fills along the bottom. Vertical scroll maps 1:1 to
  * horizontal travel (CSS-sticky track, Lenis-friendly).
- * Copy from VIVIA_Website_Copy_FINAL.pdf.
  */
 
 const STEPS = [
@@ -33,7 +32,7 @@ export default function ProcessSection() {
       className="relative bg-ink"
       style={
         {
-          // re-skin the strip with VIVIA tokens
+          // re-skin the strip with the site's ink tokens
           "--proc-bg": "#08050f",
           "--proc-fg": "#f4f2fa",
           "--proc-muted": "rgba(244,242,250,0.55)",

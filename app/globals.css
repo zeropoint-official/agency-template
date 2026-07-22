@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ─────────────────────────────────────────────────────────────────────────
-   VIVIA — design tokens
+   Design tokens
    Surfaces: a violet-black "ink" and a cool orchid-white "paper".
    Accent: the single purple → cyan brand gradient, used only as punctuation.
    Everything else is monochrome.
@@ -325,7 +325,7 @@ body {
   }
 }
 
-/* ── Reveal footer — VIVIA skin ───────────────────────────────────────── */
+/* ── Reveal footer — ink skin ───────────────────────────────────────── */
 :root {
   --ft-bg: #08050f;
   --ft-fg: #f4f2fa;

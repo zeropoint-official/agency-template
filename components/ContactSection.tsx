@@ -15,8 +15,8 @@ if (typeof window !== "undefined") {
  * budget chips, full-width submit. The card keeps the site's flat, sharp
  * language: ink surfaces, hairline borders, mono micro-labels, a single
  * gradient hairline across the card's top edge.
- * Submit POSTs to /api/contact, which emails the admins and sends the
- * lead a confirmation via Resend.
+ * UI-only: submit just simulates a send and shows the confirmed state —
+ * wire it up to your own backend/email provider when you're ready.
  */
 
 const SERVICES = [
@@ -79,7 +79,7 @@ export default function ContactSection() {
   });
   const [services, setServices] = useState<string[]>([]);
   const [budget, setBudget] = useState<string | null>(null);
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
 
   useLayoutEffect(() => {
     const el = root.current;
@@ -115,24 +115,12 @@ export default function ContactSection() {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (status === "sending" || status === "sent") return;
+    // Honeypot — bots fill it, humans never see it.
+    if ((e.target as HTMLFormElement).website?.value) return;
     setStatus("sending");
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...form,
-          services,
-          budget: budget ?? "",
-          // honeypot — stays empty for humans
-          website: (e.target as HTMLFormElement).website?.value ?? "",
-        }),
-      });
-      if (!res.ok) throw new Error(`Request failed (${res.status})`);
-      setStatus("sent");
-    } catch {
-      setStatus("error");
-    }
+    // UI-only stub — replace with a real submit (API route, form service, etc).
+    await new Promise((r) => setTimeout(r, 600));
+    setStatus("sent");
   };
 
   const set =
@@ -215,12 +203,12 @@ export default function ContactSection() {
             {/* direct lines */}
             <div className="ct-rise mt-8 flex flex-col gap-2.5 font-mono text-[0.64rem] uppercase tracking-[0.24em] text-white/45">
               <a
-                href="mailto:info@viviaagency.com"
+                href="mailto:hello@example.com"
                 className="w-fit transition-colors hover:text-white"
               >
-                info@viviaagency.com
+                hello@example.com
               </a>
-              <span>Fort Lauderdale · South Florida</span>
+              <span>Remote · Worldwide</span>
             </div>
           </div>
 
@@ -373,15 +361,6 @@ export default function ContactSection() {
                   <p className="mt-3 text-center font-mono text-[0.54rem] uppercase tracking-[0.22em] text-white/35">
                     Free strategy call · No commitment required
                   </p>
-
-                  {status === "error" && (
-                    <p
-                      role="alert"
-                      className="mt-4 font-mono text-[0.64rem] uppercase tracking-[0.24em] text-[#f87171]"
-                    >
-                      Something went wrong — please try again or email us directly.
-                    </p>
-                  )}
                 </form>
               )}
             </div>

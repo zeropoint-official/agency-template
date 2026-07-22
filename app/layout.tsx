@@ -43,10 +43,10 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.viviaagency.com"),
-  title: "VIVIA — Design. Build. Automate.",
+  metadataBase: new URL("https://www.example.com"),
+  title: "STUDIO — Design. Build. Launch.",
   description:
-    "Most agencies hand you a website and disappear. VIVIA builds your brand world — design, social media, and automation engineered to grow your business. South Florida's premier AI agency.",
+    "STUDIO is a web design and development agency — cinematic websites, web apps, and brand systems engineered to grow your business.",
 };
 
 export default function RootLayout({

@@ -17,7 +17,7 @@ if (typeof window !== "undefined") {
  *   3. the nav ([data-nav]) fades in as the panels clear
  *   4. hero copy ([data-split]) is SplitText-masked into lines that rise, staggered
  *
- * Extracted motion/system only; content is VIVIA's own. Honors reduced-motion.
+ * Extracted motion/system only; copy/branding below is placeholder. Honors reduced-motion.
  */
 
 const PANELS = 5; // Eleos uses 5 full-height columns
@@ -155,7 +155,7 @@ export default function SiteIntro() {
       {/* centre logo + counter, over the panels */}
       <div className="absolute inset-0 flex items-center justify-center">
         <div ref={logo} className="font-display text-[clamp(2.5rem,9vw,6rem)] font-bold uppercase tracking-[-0.03em] text-white">
-          VIVIA<span className="text-accent">.</span>
+          STUDIO<span className="text-accent">.</span>
         </div>
       </div>
       <span

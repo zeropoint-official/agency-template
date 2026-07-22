@@ -5,14 +5,14 @@ import ServicesExpandable, {
 /**
  * ServicesSection — § Our Services: expandable rows (click → 480px hero panel
  * with headline + gradient stat) + floating hover preview with the "Open"
- * cursor bubble on closed rows. Copy/stats from VIVIA_Website_Copy_FINAL.pdf.
+ * cursor bubble on closed rows.
  */
 
 const POOL = [
   "/assets/service-website-design.png",
-  "/assets/service-social-media.png",
+  "/assets/service-web-development.png",
   "/assets/service-branding.png",
-  "/assets/service-ai-automation.png",
+  "/assets/service-automation.png",
 ];
 
 const SERVICES: ExpandService[] = [
@@ -25,39 +25,39 @@ const SERVICES: ExpandService[] = [
     shortBody:
       "Cinematic, conversion-focused websites that make your business the obvious choice — before a competitor even gets a callback.",
     body:
-      "Most local businesses are invisible online. We build cinematic, conversion-focused websites that make your business the obvious choice — before a competitor even gets a callback.",
+      "Most businesses are invisible online. We build cinematic, conversion-focused websites that make your business the obvious choice — before a competitor even gets a callback.",
     points: [
-      "A cinematic custom design that makes competitors nervous",
+      "A custom design that makes competitors nervous",
       "Conversion architecture that turns browsers into booked calls",
       "Dedicated support that actually picks up the phone",
       "Custom graphics, icons, and visual assets — nothing stock, nothing generic",
     ],
     ctaLabel: "See what we build",
-    stat: "$1,797",
-    statLabel: "Projects starting at",
+    stat: "01",
+    statLabel: "Design & build",
     hero: POOL[0],
     color: "#14102a",
     thumbs: POOL,
   },
   {
     n: "02",
-    label: "Social media",
-    kicker: "System / Content",
-    headlineTop: "Social media",
-    headlineBottom: "Stop the scroll",
+    label: "Web development",
+    kicker: "System / Engineering",
+    headlineTop: "Web development",
+    headlineBottom: "Built to perform",
     shortBody:
-      "We don’t guess at content — we know exactly what stops the scroll, builds trust, and turns followers into paying customers.",
+      "Fast, scalable builds — custom web apps, e-commerce, and integrations engineered to hold up under real traffic.",
     body:
-      "We don’t guess at content — we’ve generated 750M+ views and we know exactly what stops the scroll, builds trust, and turns followers into paying customers. Now we’re bringing that same system to your local business.",
+      "A good design is only half the job. We engineer the other half — fast, scalable builds on modern stacks, from custom web apps to e-commerce, so what ships holds up under real traffic and keeps shipping after launch.",
     points: [
-      "Professional editing that hooks viewers in the first 3 seconds",
-      "Full FB & IG brand buildout — profile, highlights, bio, and CTA links",
-      "Cinematic content plus branded graphic templates for every post",
-      "1-on-1 social media coaching so you understand what drives results",
+      "Modern, maintainable code — nothing held together with plugins",
+      "E-commerce and web app builds, not just marketing pages",
+      "Performance and accessibility baked in from the first commit",
+      "A 1-on-1 technical walkthrough so you understand what you own",
     ],
-    ctaLabel: "Let’s grow your audience",
-    stat: "750M+",
-    statLabel: "Views generated",
+    ctaLabel: "Talk through your build",
+    stat: "02",
+    statLabel: "Engineer & ship",
     hero: POOL[1],
     color: "#0d1b2e",
     thumbs: POOL,
@@ -69,41 +69,41 @@ const SERVICES: ExpandService[] = [
     headlineTop: "Branding",
     headlineBottom: "Worlds, not logos",
     shortBody:
-      "Complete Brand Worlds — colors, fonts, messaging, and every touchpoint designed for total consistency and unforgettable experiences.",
+      "Complete brand systems — colors, fonts, messaging, and every touchpoint designed for total consistency and unforgettable experiences.",
     body:
-      "Your brand isn’t just a logo — it’s a world. Every color, font, message, and visual tells your customer exactly who you are before you say a word. We build complete Brand Worlds that create unforgettable experiences and drive referrals.",
+      "Your brand isn’t just a logo — it’s a system. Every color, font, message, and visual tells your customer exactly who you are before you say a word. We build complete brand systems that create consistent, unforgettable experiences everywhere they show up.",
     points: [
       "A custom logo that represents who you are and commands respect",
       "Colors, fonts, messaging, and guidelines built for total consistency",
-      "Vehicle wraps, uniforms, business cards, and print — every touchpoint",
+      "A full UI kit and design system your team can actually use",
       "A 1-on-1 branding consultation that builds your vision from the ground up",
     ],
-    ctaLabel: "Build my brand world",
-    stat: "$1,497",
-    statLabel: "Brand worlds starting at",
+    ctaLabel: "Build my brand system",
+    stat: "03",
+    statLabel: "Define the brand",
     hero: POOL[2],
     color: "#1a1130",
     thumbs: POOL,
   },
   {
     n: "04",
-    label: "AI automation",
-    kicker: "System / AI",
-    headlineTop: "AI automation",
+    label: "Automation",
+    kicker: "System / Automation",
+    headlineTop: "Automation",
     headlineBottom: "Works while you sleep",
     shortBody:
       "Lead follow-up, appointment booking, and CRM pipelines that run 24/7 — so you never miss another opportunity.",
     body:
-      "Most businesses are still doing manually what AI can do in seconds. We build the systems that follow up with leads at 2am, book appointments while you sleep, and handle the repetitive work that’s costing you hours every week.",
+      "Most businesses are still doing manually what software can do in seconds. We build the systems that follow up with leads automatically, book appointments while you sleep, and handle the repetitive work that’s costing you hours every week.",
     points: [
-      "AI-powered lead response that texts and emails within 60 seconds",
+      "Automated lead response that texts and emails within minutes",
       "Automated appointment booking that fills your calendar hands-free",
       "A fully built CRM pipeline customized to your business from day one",
       "A 1-on-1 automation audit — see where you’re leaking time and money",
     ],
     ctaLabel: "Build my automation system",
-    stat: "60 sec",
-    statLabel: "Lead response time",
+    stat: "04",
+    statLabel: "Automate & scale",
     hero: POOL[3],
     color: "#0d2430",
     thumbs: POOL,
